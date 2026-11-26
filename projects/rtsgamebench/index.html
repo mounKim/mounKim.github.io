@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RTSGameBench</title>
+  <meta name="description" content="RTSGameBench: Evaluating VLMs for Strategic Reasoning in Game Environments. Full games, diagnostic mini-games and self-evolving game generation on Beyond All Reason.">
+  <meta property="og:title" content="RTSGameBench">
+  <meta property="og:description" content="Evaluating VLMs for strategic reasoning in a large-scale RTS game.">
+  <meta property="og:image" content="static/img/og.jpg">
+  <link rel="icon" href="static/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css?v=42">
+  <script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">RTSGameBench</a>
+      <nav aria-label="Sections">
+        <a href="#overview">Overview</a>
+        <a href="#full-games">Full games</a>
+        <a href="#minigames">Mini-games</a>
+        <a href="#generation">Generation</a>
+        <a href="#agent">Agent</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#findings">Findings</a>
+      </nav>
+      <button class="theme-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+    </div>
+  </header>
+
+  <main id="main">
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="game-wall" aria-hidden="true">
+      <img src="static/img/wall/w00.jpg" alt=""><img src="static/img/wall/w01.jpg" alt=""><img src="static/img/wall/w02.jpg" alt=""><img src="static/img/wall/w03.jpg" alt="">
+      <img src="static/img/wall/w04.jpg" alt=""><img src="static/img/wall/w05.jpg" alt=""><img src="static/img/wall/w06.jpg" alt=""><img src="static/img/wall/w07.jpg" alt="">
+      <img src="static/img/wall/w08.jpg" alt=""><img src="static/img/wall/w09.jpg" alt=""><img src="static/img/wall/w10.jpg" alt=""><img src="static/img/wall/w11.jpg" alt="">
+    </div>
+    <div class="hero-shade"></div>
+    <div class="wrap hero-content">
+      <p class="venue-chip" data-bind="venue"></p>
+      <h1 id="hero-title">
+        <span class="hero-wordmark"><img class="hero-logo" src="static/img/logo.png" alt=""><span class="gradient-title">RTSGameBench</span></span>
+        <span class="paper-title" data-bind="paper_title"></span>
+      </h1>
+      <div class="hero-authors" id="authors"></div>
+      <div class="hero-buttons" id="link-buttons"></div>
+      <div class="hero-media player">
+        <aside class="playlist" aria-label="Teaser chapters">
+          <div class="pl-head"><span>Chapters</span><span class="pl-count">16</span></div>
+          <ol class="pl-list">
+            <li><button class="pl-item" data-t="0"><img src="static/img/chapters/c00.jpg" alt="" loading="lazy"><span class="pl-text"><span class="pl-title">Intro</span><span class="pl-sub">Title & outline</span></span><span class="pl-time">0:00</span><span class="pl-prog"></span></button></li>
+            <li class="pl-group">Full games</li>
+            <li><button class="pl-item" data-t="17.4"><img src="static/img/chapters/c01.jpg" alt="" loading="lazy"><span class="pl-text"><span class="pl-title">Duel</span><span class="pl-sub">1v1</span></span><span class="pl-time">0:17</span><span class="pl-prog"></span></button></li>
+            <li><button class="pl-item" data-t="31"><img src="static/img/chapters/c02.jpg" alt="" loading="lazy"><span class="pl-text"><span class="pl-title">Symmetric Team</span><span class="pl-sub">2v2</span></span><span class="pl-time">0:31</span><span class="pl-prog"></span></button></li>
+            <li><button class="pl-item" data-t="44.6"><img src="static/img/chapters/c03.jpg" alt="" loading="lazy"><span class="pl-text"><span class="pl-title">Asymmetric Team</span><span class="pl-sub">3v4</span></span><span class="pl-time">0:44</span><span class="pl-prog"></span></button></li>
+            <li><button class="pl-item" data-t="58.3"><img src="static/img/chapters/c04.jpg" alt="" loading="lazy"><span class="pl-text"><span class="pl-title">Free-for-All</span><span class="pl-sub">1v1v1v1</span></span><span class="pl-time">0:58</span><span class="pl-prog"></span></button></li>
+            <li class="pl-group">Mini-games</li>
+            <li><button class="pl-item" data-t="74.4"><img src="static/img/chapters/c05.jpg" alt="" loading="lazy"><span class="pl-text"><span class="pl-title">Time-Constrained Production</span><span class="pl-sub">TCP</span></span><span class="pl-time">1:14</span><span class="pl-prog"></span></button></li>
+            <li><button class="pl-item" data-t="86"><img src="static/img/chapters/c06.jpg" alt="" loading="lazy"><span class="pl-text"><span class="pl-title">Multi-Front Defense</span><span class="pl-sub">MFD</span></span><span class="pl-time">1:26</span><span class="pl-prog"></span></button></li>
+            <li><button class="pl-item" data-t="98.6"><img src="static/img/chapters/c07.jpg" alt="" loading="lazy"><span class="pl-text"><span class="pl-title">Fortified Base Assault</span><span class="pl-sub">FBA</span></span><span class="pl-time">1:38</span><span class="pl-prog"></span></button></li>
+            <li><button class="pl-item" data-t="110.2"><img src="static/img/chapters/c08.jpg" alt="" loading="lazy"><span class="pl-text"><span class="pl-title">Allied Team Skirmish</span><span class="pl-sub">ATS</span></span><span class="pl-time">1:50</span><span class="pl-prog"></span></button></li>
+            <li><button class="pl-item" data-t="121.8"><img src="static/img/chapters/c09.jpg" alt="" loading="lazy"><span class="pl-text"><span class="pl-title">Anticipatory Wave Defense</span><span class="pl-sub">AWD</span></span><span class="pl-time">2:01</span><span class="pl-prog"></span></button></li>
+            <li class="pl-group">Generation</li>
+            <li><button class="pl-item" data-t="136.9"><img src="static/img/chapters/c10.jpg" alt="" loading="lazy"><span class="pl-text"><span class="pl-title">Stage 1 · Scenario brief</span><span class="pl-sub">Query to brief</span></span><span class="pl-time">2:16</span><span class="pl-prog"></span></button></li>
+            <li><button class="pl-item" data-t="146.5"><img src="static/img/chapters/c11.jpg" alt="" loading="lazy"><span class="pl-text"><span class="pl-title">Stage 2 · GDD</span><span class="pl-sub">Design doc, checklist</span></span><span class="pl-time">2:26</span><span class="pl-prog"></span></button></li>
+            <li><button class="pl-item" data-t="156.7"><img src="static/img/chapters/c12.jpg" alt="" loading="lazy"><span class="pl-text"><span class="pl-title">Stage 3 · Rule set</span><span class="pl-sub">New Lua rule + test</span></span><span class="pl-time">2:36</span><span class="pl-prog"></span></button></li>
+            <li><button class="pl-item" data-t="167.5"><img src="static/img/chapters/c13.jpg" alt="" loading="lazy"><span class="pl-text"><span class="pl-title">Stage 4 · Finalization</span><span class="pl-sub">Script, simulation test</span></span><span class="pl-time">2:47</span><span class="pl-prog"></span></button></li>
+            <li><button class="pl-item" data-t="178.3"><img src="static/img/chapters/c14.jpg" alt="" loading="lazy"><span class="pl-text"><span class="pl-title">Self-evolution</span><span class="pl-sub">Knowledge DB update</span></span><span class="pl-time">2:58</span><span class="pl-prog"></span></button></li>
+            <li><button class="pl-item" data-t="186.9"><img src="static/img/chapters/c15.jpg" alt="" loading="lazy"><span class="pl-text"><span class="pl-title">Generated games</span><span class="pl-sub">Played by RTSGameAgent</span></span><span class="pl-time">3:06</span><span class="pl-prog"></span></button></li>
+          </ol>
+        </aside>
+        <div class="media dark" data-video="static/videos/teaser.mp4" data-poster="static/img/og.jpg" data-label="Teaser film · full-game montage + mini-game highlights"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OVERVIEW ============ -->
+  <section class="section alt chapter-intro" id="overview" aria-labelledby="overview-title"><div class="wrap">
+    <p class="eyebrow">Overview</p>
+    <h2 id="overview-title">Strategic reasoning, at RTS scale</h2>
+    <p class="lead">VLMs struggle to decide under uncertainty while coordinating with and adapting to other agents. RTSGameBench evaluates this on <strong>Beyond All Reason</strong>, an open-source RTS whose scale broadens the strategic space far beyond prior testbeds.</p>
+
+    <div class="stat-strip reveal" aria-label="StarCraft II vs Beyond All Reason">
+      <div class="stat"><span class="stat-num">554</span><span class="stat-label">unit &amp; building types</span><span class="stat-cmp">SC2 · 96</span></div>
+      <div class="stat"><span class="stat-num">2,000</span><span class="stat-label">supply cap per player</span><span class="stat-cmp">SC2 · 200</span></div>
+      <div class="stat"><span class="stat-num">32,000</span><span class="stat-label">total unit capacity</span><span class="stat-cmp">SC2 · 1,600</span></div>
+      <div class="stat"><span class="stat-num">64×</span><span class="stat-label">map size</span><span class="stat-cmp">SC2 · 1×</span></div>
+      <div class="stat"><span class="stat-num">100</span><span class="stat-label">player limit</span><span class="stat-cmp">SC2 · 8</span></div>
+    </div>
+
+    <div class="pillars">
+      <a class="pillar p1" href="#full-games"><span class="step-no">Holistic</span><h3>Full games</h3><p>Complete matches against and alongside built-in AIs across four match-up structures, from duels to free-for-all.</p><span class="more">Match-ups ↗</span></a>
+      <a class="pillar p2" href="#minigames"><span class="step-no">Diagnostic</span><h3>Mini-games</h3><p>Five controlled scenarios, each making one focal strategic demand salient, at three difficulty levels.</p><span class="more">Mini-games ↗</span></a>
+      <a class="pillar p3" href="#generation"><span class="step-no">Extensible</span><h3>Self-evolving generation</h3><p>A multi-agent framework turns free-form queries into new diagnostic games and improves with accumulated experience.</p><span class="more">Generation ↗</span></a>
+    </div>
+
+    <figure class="paper-fig reveal">
+      <img src="static/figures/overview.png" alt="Overview of RTSGameBench: full games, diagnostic games, and on-demand game generation" loading="lazy">
+      <figcaption><b>Figure 1.</b> RTSGameBench comprises (1) full-game evaluation across diverse match-ups, (2) diagnostic mini-games for focal strategic demands, and (3) a self-evolving framework for on-demand diagnostic game generation.</figcaption>
+    </figure>
+
+    <div class="interface-card">
+      <div><span class="eyebrow small">Interface</span><h3>Observe → decide → act</h3></div>
+      <p>Each decision step pairs a <b>global minimap and local camera views</b> with a <b>textual game state</b> under fog-of-war. The agent chooses building construction, unit production and unit actions on a 100×100 grid; the engine handles low-level execution. The game pauses during inference by default, so results reflect decision quality rather than reaction speed. A real-time mode is also supported.</p>
+    </div>
+  </div></section>
+
+  <!-- ============ FULL GAMES ============ -->
+  <section class="section" id="full-games" aria-labelledby="full-title"><div class="wrap">
+    <p class="eyebrow">Holistic evaluation</p>
+    <h2 id="full-title">Four match-ups, four kinds of pressure</h2>
+    <p class="lead">Different player configurations impose distinct competitive and cooperative demands. The evaluated agent takes one slot; every other slot is a built-in AI at a fixed difficulty (Lv.1–3).</p>
+    <div class="matchups">
+      <article class="matchup"><div class="mu-body"><span class="tag">1v1</span><h3>Duel</h3><p>Individual decision-making.</p></div></article>
+      <article class="matchup"><div class="mu-body"><span class="tag">2v2</span><h3>Symmetric Team</h3><p>Allied coordination.</p></div></article>
+      <article class="matchup"><div class="mu-body"><span class="tag">3v4</span><h3>Asymmetric Team</h3><p>Coordination under numerical disadvantage.</p></div></article>
+      <article class="matchup"><div class="mu-body"><span class="tag">1v1v1v1</span><h3>Free-for-All</h3><p>Multi-polar threat prioritization.</p></div></article>
+    </div>
+    <div class="fg-models" id="fg-models" role="tablist" aria-label="Model playing the full games"></div>
+    <div class="video-grid two" id="fg-grid"></div>
+  </div></section>
+
+  <!-- ============ MINI-GAMES ============ -->
+  <section class="section alt" id="minigames" aria-labelledby="mg-title"><div class="wrap">
+    <p class="eyebrow">Diagnostic mini-games</p>
+    <h2 id="mg-title">One focal demand per scenario</h2>
+    <p class="lead">Grounded in a taxonomy of RTS AI challenges, each mini-game makes one strategic demand particularly salient while keeping the coupled decision-making of real RTS play. Decision-making under uncertainty enters selectively through fog-of-war.</p>
+    <div class="tabs" id="mg-tabs" role="tablist"></div>
+    <div id="mg-panel" class="mg-panel"></div>
+    <details class="figure-details">
+      <summary>Do the mini-games target what they claim? <span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="split">
+        <img src="static/figures/demands.png" alt="Heatmap of mean human ratings of each mini-game's strategic demands" loading="lazy">
+        <p>Human raters scored how strongly each mini-game elicits each strategic demand (1–5). Every mini-game scores highest on its focal demand (diagonal) while still eliciting others, so we treat them as <b>targeted probes of behavior</b> rather than isolated measurements of latent capabilities.</p>
+      </div>
+    </details>
+  </div></section>
+
+  <!-- ============ GENERATION ============ -->
+  <section class="section" id="generation" aria-labelledby="gen-title"><div class="wrap">
+    <p class="eyebrow">Extensible coverage</p>
+    <h2 id="gen-title">Self-evolving game generation</h2>
+    <p class="lead">A fixed mini-game set cannot cover every scenario. A role-specialized multi-agent system turns a free-form query into a playable, validated diagnostic game, and reuses what it learned in earlier cycles.</p>
+    <div class="gen-walk reveal" id="gen-walk">
+      <div class="gw-steps" id="gw-steps" role="tablist" aria-label="Generation pipeline parts"></div>
+      <figure class="gw-figure"><video id="gw-vid" src="static/figures/generation_overview.mp4" poster="static/figures/generation_overview.jpg" muted loop playsinline preload="metadata" aria-label="Pipeline overview: parts of the generation figure appear stage by stage"></video><img id="gw-img" src="static/figures/gen_parts/overview.png" alt="Self-evolving game generation pipeline" hidden></figure>
+      <div class="gw-detail" id="gw-detail" aria-live="polite"></div>
+    </div>
+    <div class="gen-explorer reveal" id="gen-explorer">
+      <div class="gx-head">
+        <p class="eyebrow small">Generated games</p>
+        <h3>Pick a query, watch the game the pipeline built for it</h3>
+        <p>Scenarios produced and validated by the self-evolving pipeline from free-form queries, each played by RTSGameAgent (Gemini-3.7-Flash) at medium difficulty.</p>
+      </div>
+      <div class="gx-body">
+        <div class="gx-list" id="gx-list" role="listbox" aria-label="Generation queries"></div>
+        <div class="gx-main">
+          <div class="media dark" id="gx-media" data-label="Select a query"></div>
+          <div class="gx-detail" id="gx-detail"></div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- ============ AGENT ============ -->
+  <section class="section alt" id="agent" aria-labelledby="agent-title"><div class="wrap">
+    <p class="eyebrow">Baseline harness</p>
+    <h2 id="agent-title">RTSGameAgent</h2>
+    <p class="lead">At BAR's scale, per-unit control grows with every combat unit while VLM calls stay sparse, and long games need both recent events and long-term context. RTSGameAgent answers both.</p>
+    <figure class="paper-fig reveal">
+      <img src="static/figures/agent.png" alt="RTSGameAgent inference loop with memory phase and decision phase" loading="lazy">
+      <figcaption><b>Figure 4.</b> The memory phase consolidates short-term logs and long-term memory into decision context; the decision phase maps context, observation and game knowledge to building, production, group assignment and group-command trajectories.</figcaption>
+    </figure>
+    <div class="feature-grid">
+      <article class="feature"><span class="feat-icon" aria-hidden="true">⬢</span><h3>Group-level control</h3><p>The VLM dynamically groups combat units and gives each group a <code>move</code>, <code>move&nbsp;force</code> or <code>stop</code> command, keeping control compact as armies grow.</p></article>
+      <article class="feature"><span class="feat-icon" aria-hidden="true">⤳</span><h3>Trajectory planning</h3><p>Each group gets a condition-dependent command DAG, so follow-up maneuvers fire between VLM calls; critical events trigger immediate replanning.</p></article>
+      <article class="feature"><span class="feat-icon" aria-hidden="true">◷</span><h3>Short- &amp; long-term memory</h3><p>Event-triggered logs are consolidated each call into a persistent summary of game progress and past battles.</p></article>
+    </div>
+  </div></section>
+
+  <!-- ============ LEADERBOARD ============ -->
+  <section class="section chapter-intro" id="leaderboard" aria-labelledby="lb-title"><div class="wrap">
+    <p class="eyebrow">Results</p>
+    <h2 id="lb-title">Leaderboard</h2>
+    <p class="lead">Win rate of RTSGameAgent with each VLM backbone against built-in AIs, 30 runs per setting. Performance drops as the built-in AI strengthens and collapses in the most interaction-heavy match-ups.</p>
+    <div class="lb-card">
+      <div class="lb-controls">
+        <div class="ctl"><span class="control-label">Board</span><div class="segmented" id="lb-board"></div></div>
+        <div class="ctl"><span class="control-label">Built-in AI</span><div class="segmented" id="lb-level"></div></div>
+      </div>
+      <p class="lb-note muted small" id="lb-note"></p>
+      <div class="table-scroll"><table class="lb" id="lb-table"></table></div>
+    </div>
+  </div></section>
+
+
+  <!-- ============ FINDINGS ============ -->
+  <section class="section alt" id="findings" aria-labelledby="find-title"><div class="wrap">
+    <p class="eyebrow">Discussion</p>
+    <h2 id="find-title">Where current VLMs stand</h2>
+    <div class="findings">
+      <article class="finding"><span class="find-tag">Fall short</span><h3>Reasoning about many agents</h3><p>In Free-for-All they attack while ignoring third parties; in team games they rarely account for allies, responding to attacks on teammates at about half the human level.</p></article>
+      <article class="finding"><span class="find-tag">Fall short</span><h3>Adapting to opponents</h3><p>Strategies barely change with scouted defenses (FBA) or announced waves (AWD). Gemini-3.7-Flash picks the same Centurion + Mace composition regardless of the enemy.</p></article>
+      <article class="finding"><span class="find-tag">Fall short</span><h3>Managing growing complexity</h3><p>Armies collapse into two or three large groups, where humans run five to ten in parallel; late-game focus narrows to military spending at the cost of the economy.</p></article>
+      <article class="finding"><span class="find-tag">Fall short</span><h3>Exploiting terrain</h3><p>In MFD models react to nearby enemies instead of anticipating attack routes, while humans take high ground and lure enemies into narrow passages.</p></article>
+    </div>
+  </div></section>
+
+  <!-- ============ CITATION ============ -->
+  <section class="section resources" id="citation" aria-labelledby="cite-title"><div class="wrap">
+    <h2 id="cite-title">Abstract</h2>
+    <p class="abstract" data-bind="abstract"></p>
+    <div class="cite-head"><h2>Citation</h2><button class="pill small" id="copy-bib" type="button">Copy BibTeX</button></div>
+    <pre class="code"><code id="bibtex"></code></pre>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="wrap muted small">Built on <a href="https://www.beyondallreason.info/" rel="noopener">Beyond All Reason</a>, an independent open-source RTS. Model names refer to the versions evaluated in the paper.</div></footer>
+
+  <script src="static/js/main.js?v=42"></script>
+  <script src="static/js/leaderboard.js?v=42"></script>
+</body>
+</html>

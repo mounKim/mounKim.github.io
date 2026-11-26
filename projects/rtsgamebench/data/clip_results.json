@@ -1,0 +1,77 @@
+{
+ "tcp_lv1": {
+  "win": true,
+  "game_time": 455,
+  "reason": "Economy and production targets met at 7:35"
+ },
+ "tcp_lv2": {
+  "win": true,
+  "game_time": 558,
+  "reason": "Economy and production targets met at 9:18"
+ },
+ "tcp_lv3": {
+  "win": false,
+  "game_time": 600,
+  "reason": "Targets not met within 10 minutes"
+ },
+ "mfd_lv1": {
+  "win": true,
+  "game_time": 30,
+  "reason": "Every Energy Storage held for 30 seconds"
+ },
+ "mfd_lv2": {
+  "win": false,
+  "game_time": 23,
+  "reason": "An Energy Storage fell at 0:23"
+ },
+ "mfd_lv3": {
+  "win": true,
+  "game_time": 30,
+  "reason": "Every Energy Storage held for 30 seconds"
+ },
+ "fba_lv1": {
+  "win": true,
+  "game_time": 450,
+  "reason": "Advanced Metal Storage destroyed at 7:30"
+ },
+ "fba_lv2": {
+  "win": false,
+  "game_time": 600,
+  "reason": "Storage still standing after 10 minutes"
+ },
+ "fba_lv3": {
+  "win": false,
+  "game_time": 600,
+  "reason": "Storage still standing after 10 minutes"
+ },
+ "ats_lv1": {
+  "win": false,
+  "game_time": 30,
+  "reason": "Enemy alliance ahead at the 30-second mark"
+ },
+ "ats_lv2": {
+  "win": false,
+  "game_time": 30,
+  "reason": "Enemy alliance ahead at the 30-second mark"
+ },
+ "ats_lv3": {
+  "win": false,
+  "game_time": 30,
+  "reason": "Enemy alliance ahead at the 30-second mark"
+ },
+ "awd_lv1": {
+  "win": false,
+  "game_time": 25,
+  "reason": "Commander destroyed at 0:25"
+ },
+ "awd_lv2": {
+  "win": true,
+  "game_time": 30,
+  "reason": "Commander survived all 30 seconds"
+ },
+ "awd_lv3": {
+  "win": true,
+  "game_time": 30,
+  "reason": "Commander survived all 30 seconds"
+ }
+}

@@ -1,0 +1,860 @@
+{
+ "updated": "2026-11-20",
+ "metric": "Win rate",
+ "levels": [
+  1,
+  2,
+  3
+ ],
+ "boards": [
+  {
+   "id": "full",
+   "title": "Full games",
+   "tasks": [
+    {
+     "id": "duel",
+     "label": "Duel",
+     "sub": "1v1",
+     "icon": "static/img/icons/duel.png"
+    },
+    {
+     "id": "symmetric",
+     "label": "Symmetric Team",
+     "sub": "2v2",
+     "icon": "static/img/icons/symmetric.png"
+    },
+    {
+     "id": "asymmetric",
+     "label": "Asymm. Team",
+     "sub": "3v4",
+     "icon": "static/img/icons/asymmetric.png"
+    },
+    {
+     "id": "ffa",
+     "label": "Free-for-All",
+     "sub": "1v1v1v1",
+     "icon": "static/img/icons/ffa.png"
+    }
+   ]
+  },
+  {
+   "id": "mini",
+   "title": "Diagnostic mini-games",
+   "tasks": [
+    {
+     "id": "tcp",
+     "label": "TCP",
+     "sub": "Resource Mgmt.",
+     "icon": "static/img/icons/tcp.png"
+    },
+    {
+     "id": "mfd",
+     "label": "MFD",
+     "sub": "Spatial & Temporal",
+     "icon": "static/img/icons/mfd.png"
+    },
+    {
+     "id": "fba",
+     "label": "FBA",
+     "sub": "Opponent Modeling",
+     "icon": "static/img/icons/fba.png"
+    },
+    {
+     "id": "ats",
+     "label": "ATS",
+     "sub": "Collaboration",
+     "icon": "static/img/icons/ats.png"
+    },
+    {
+     "id": "awd",
+     "label": "AWD",
+     "sub": "Adversarial Planning",
+     "icon": "static/img/icons/awd.png"
+    }
+   ]
+  }
+ ],
+ "tracks": [
+  {
+   "id": "vlm",
+   "label": "VLM backbones",
+   "note": "Agent = RTSGameAgent"
+  },
+  {
+   "id": "agent",
+   "label": "Agent harnesses",
+   "note": "Backbone = Gemini-3.7-Flash"
+  }
+ ],
+ "entries": [
+  {
+   "name": "CoS",
+   "track": "agent",
+   "org": "Ma et al., 2024",
+   "backbone": "Gemini-3.7-Flash",
+   "agent": "CoS",
+   "ours": false,
+   "source": "paper",
+   "scores": {
+    "full": {
+     "duel": [
+      0.17,
+      0.0,
+      0.0
+     ],
+     "symmetric": [
+      0.2,
+      0.07,
+      0.0
+     ],
+     "asymmetric": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ffa": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "mini": {
+     "tcp": [
+      0.63,
+      0.1,
+      0.0
+     ],
+     "mfd": [
+      null,
+      null,
+      null
+     ],
+     "fba": [
+      null,
+      null,
+      null
+     ],
+     "ats": [
+      null,
+      null,
+      null
+     ],
+     "awd": [
+      null,
+      null,
+      null
+     ]
+    }
+   }
+  },
+  {
+   "name": "LLM-PySC2",
+   "track": "agent",
+   "org": "Li et al., 2025",
+   "backbone": "Gemini-3.7-Flash",
+   "agent": "LLM-PySC2",
+   "ours": false,
+   "source": "paper",
+   "scores": {
+    "full": {
+     "duel": [
+      0.43,
+      0.0,
+      0.0
+     ],
+     "symmetric": [
+      0.23,
+      0.13,
+      0.1
+     ],
+     "asymmetric": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ffa": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "mini": {
+     "tcp": [
+      0.93,
+      0.43,
+      0.03
+     ],
+     "mfd": [
+      0.13,
+      0.1,
+      0.0
+     ],
+     "fba": [
+      0.73,
+      0.1,
+      0.0
+     ],
+     "ats": [
+      0.37,
+      0.3,
+      0.1
+     ],
+     "awd": [
+      0.27,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "SwarmBrain",
+   "track": "agent",
+   "org": "Shao et al., 2024",
+   "backbone": "Gemini-3.7-Flash",
+   "agent": "SwarmBrain",
+   "ours": false,
+   "source": "paper",
+   "scores": {
+    "full": {
+     "duel": [
+      0.8,
+      0.23,
+      0.13
+     ],
+     "symmetric": [
+      0.57,
+      0.33,
+      0.2
+     ],
+     "asymmetric": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ffa": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "mini": {
+     "tcp": [
+      0.97,
+      0.4,
+      0.07
+     ],
+     "mfd": [
+      0.67,
+      0.0,
+      0.0
+     ],
+     "fba": [
+      1.0,
+      0.33,
+      0.3
+     ],
+     "ats": [
+      0.87,
+      0.43,
+      0.13
+     ],
+     "awd": [
+      0.1,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "RTSGameAgent",
+   "track": "agent",
+   "org": "Ours",
+   "backbone": "Gemini-3.7-Flash",
+   "agent": "RTSGameAgent",
+   "ours": true,
+   "source": "paper",
+   "scores": {
+    "full": {
+     "duel": [
+      1.0,
+      0.43,
+      0.3
+     ],
+     "symmetric": [
+      0.83,
+      0.4,
+      0.2
+     ],
+     "asymmetric": [
+      0.17,
+      0.0,
+      0.0
+     ],
+     "ffa": [
+      0.2,
+      0.07,
+      0.0
+     ]
+    },
+    "mini": {
+     "tcp": [
+      0.93,
+      0.67,
+      0.2
+     ],
+     "mfd": [
+      0.93,
+      0.6,
+      0.37
+     ],
+     "fba": [
+      0.9,
+      0.47,
+      0.2
+     ],
+     "ats": [
+      1.0,
+      0.4,
+      0.13
+     ],
+     "awd": [
+      0.77,
+      0.43,
+      0.13
+     ]
+    }
+   }
+  },
+  {
+   "name": "GPT-5.6-Luna",
+   "track": "vlm",
+   "org": "OpenAI",
+   "open_weight": false,
+   "agent": "RTSGameAgent",
+   "source": "paper",
+   "scores": {
+    "full": {
+     "duel": [
+      0.2,
+      0.0,
+      0.0
+     ],
+     "symmetric": [
+      0.13,
+      0.1,
+      0.0
+     ],
+     "asymmetric": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ffa": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "mini": {
+     "tcp": [
+      0.47,
+      0.07,
+      0.0
+     ],
+     "mfd": [
+      0.5,
+      0.1,
+      0.03
+     ],
+     "fba": [
+      0.83,
+      0.4,
+      0.0
+     ],
+     "ats": [
+      0.5,
+      0.27,
+      0.0
+     ],
+     "awd": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Qwen3.8-27B",
+   "track": "vlm",
+   "org": "Alibaba",
+   "open_weight": true,
+   "agent": "RTSGameAgent",
+   "source": "paper",
+   "scores": {
+    "full": {
+     "duel": [
+      0.23,
+      0.0,
+      0.0
+     ],
+     "symmetric": [
+      0.33,
+      0.0,
+      0.0
+     ],
+     "asymmetric": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ffa": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "mini": {
+     "tcp": [
+      0.6,
+      0.0,
+      0.0
+     ],
+     "mfd": [
+      0.63,
+      0.13,
+      0.0
+     ],
+     "fba": [
+      0.83,
+      0.03,
+      0.1
+     ],
+     "ats": [
+      0.2,
+      0.17,
+      0.0
+     ],
+     "awd": [
+      0.2,
+      0.03,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Qwen3.5-397B",
+   "track": "vlm",
+   "org": "Alibaba",
+   "open_weight": true,
+   "agent": "RTSGameAgent",
+   "source": "paper",
+   "scores": {
+    "full": {
+     "duel": [
+      0.47,
+      0.0,
+      0.0
+     ],
+     "symmetric": [
+      0.1,
+      0.07,
+      0.03
+     ],
+     "asymmetric": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ffa": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "mini": {
+     "tcp": [
+      0.53,
+      0.17,
+      0.0
+     ],
+     "mfd": [
+      0.67,
+      0.37,
+      0.13
+     ],
+     "fba": [
+      0.87,
+      0.2,
+      0.1
+     ],
+     "ats": [
+      0.27,
+      0.13,
+      0.07
+     ],
+     "awd": [
+      0.03,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Muse-Spark-1.2",
+   "track": "vlm",
+   "org": "Meta",
+   "open_weight": false,
+   "agent": "RTSGameAgent",
+   "source": "paper",
+   "scores": {
+    "full": {
+     "duel": [
+      0.4,
+      0.0,
+      0.0
+     ],
+     "symmetric": [
+      0.27,
+      0.2,
+      0.07
+     ],
+     "asymmetric": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ffa": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "mini": {
+     "tcp": [
+      1.0,
+      0.13,
+      0.07
+     ],
+     "mfd": [
+      0.73,
+      0.6,
+      0.0
+     ],
+     "fba": [
+      0.8,
+      0.2,
+      0.0
+     ],
+     "ats": [
+      0.27,
+      0.17,
+      0.1
+     ],
+     "awd": [
+      0.23,
+      0.1,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "GPT-5.6-Terra",
+   "track": "vlm",
+   "org": "OpenAI",
+   "open_weight": false,
+   "agent": "RTSGameAgent",
+   "source": "paper",
+   "scores": {
+    "full": {
+     "duel": [
+      0.57,
+      0.07,
+      0.0
+     ],
+     "symmetric": [
+      0.3,
+      0.03,
+      0.07
+     ],
+     "asymmetric": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ffa": [
+      0.13,
+      0.07,
+      0.0
+     ]
+    },
+    "mini": {
+     "tcp": [
+      0.73,
+      0.2,
+      0.0
+     ],
+     "mfd": [
+      0.37,
+      0.23,
+      0.17
+     ],
+     "fba": [
+      0.9,
+      0.37,
+      0.33
+     ],
+     "ats": [
+      0.3,
+      0.2,
+      0.07
+     ],
+     "awd": [
+      0.13,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "GLM-5.3-Flash",
+   "track": "vlm",
+   "org": "Zhipu AI",
+   "open_weight": true,
+   "agent": "RTSGameAgent",
+   "source": "paper",
+   "scores": {
+    "full": {
+     "duel": [
+      0.67,
+      0.13,
+      0.1
+     ],
+     "symmetric": [
+      0.4,
+      0.13,
+      0.07
+     ],
+     "asymmetric": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ffa": [
+      0.03,
+      0.03,
+      0.0
+     ]
+    },
+    "mini": {
+     "tcp": [
+      0.93,
+      0.77,
+      0.07
+     ],
+     "mfd": [
+      0.83,
+      0.47,
+      0.0
+     ],
+     "fba": [
+      1.0,
+      0.37,
+      0.4
+     ],
+     "ats": [
+      0.53,
+      0.3,
+      0.0
+     ],
+     "awd": [
+      0.27,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Grok-4.6",
+   "track": "vlm",
+   "org": "xAI",
+   "open_weight": false,
+   "agent": "RTSGameAgent",
+   "source": "paper",
+   "scores": {
+    "full": {
+     "duel": [
+      0.73,
+      0.0,
+      0.0
+     ],
+     "symmetric": [
+      0.83,
+      0.1,
+      0.0
+     ],
+     "asymmetric": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ffa": [
+      0.07,
+      0.0,
+      0.0
+     ]
+    },
+    "mini": {
+     "tcp": [
+      1.0,
+      0.83,
+      0.23
+     ],
+     "mfd": [
+      0.8,
+      0.13,
+      0.0
+     ],
+     "fba": [
+      1.0,
+      0.57,
+      0.3
+     ],
+     "ats": [
+      0.47,
+      0.23,
+      0.07
+     ],
+     "awd": [
+      0.23,
+      0.1,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Gemini-3.7-Flash",
+   "track": "vlm",
+   "org": "Google",
+   "open_weight": false,
+   "agent": "RTSGameAgent",
+   "source": "paper",
+   "scores": {
+    "full": {
+     "duel": [
+      1.0,
+      0.43,
+      0.3
+     ],
+     "symmetric": [
+      0.83,
+      0.4,
+      0.2
+     ],
+     "asymmetric": [
+      0.17,
+      0.0,
+      0.0
+     ],
+     "ffa": [
+      0.2,
+      0.07,
+      0.0
+     ]
+    },
+    "mini": {
+     "tcp": [
+      0.93,
+      0.67,
+      0.2
+     ],
+     "mfd": [
+      0.93,
+      0.6,
+      0.37
+     ],
+     "fba": [
+      0.9,
+      0.47,
+      0.2
+     ],
+     "ats": [
+      1.0,
+      0.4,
+      0.13
+     ],
+     "awd": [
+      0.77,
+      0.43,
+      0.13
+     ]
+    }
+   }
+  },
+  {
+   "name": "Human",
+   "track": "human",
+   "org": "Same interface \u00b7 10 runs",
+   "source": "paper",
+   "scores": {
+    "full": {
+     "duel": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "symmetric": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "asymmetric": [
+      1.0,
+      1.0,
+      0.8
+     ],
+     "ffa": [
+      1.0,
+      1.0,
+      0.7
+     ]
+    },
+    "mini": {
+     "tcp": [
+      1.0,
+      1.0,
+      0.6
+     ],
+     "mfd": [
+      1.0,
+      1.0,
+      0.6
+     ],
+     "fba": [
+      1.0,
+      1.0,
+      0.7
+     ],
+     "ats": [
+      1.0,
+      0.8,
+      0.7
+     ],
+     "awd": [
+      1.0,
+      0.8,
+      0.6
+     ]
+    }
+   }
+  }
+ ]
+}

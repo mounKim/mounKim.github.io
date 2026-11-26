@@ -1,0 +1,158 @@
+[
+ {
+  "alias": "gemini-3.7",
+  "name": "Gemini-3.7-Flash",
+  "slug": "gemini",
+  "games": {
+   "duel": {
+    "video": "static/videos/full/duel.mp4",
+    "highlight": true,
+    "win": true,
+    "label": "Victory",
+    "game_time": 1168,
+    "clock": "19:28"
+   },
+   "sym": {
+    "video": "static/videos/full/sym.mp4",
+    "highlight": true,
+    "win": true,
+    "label": "Victory",
+    "game_time": 763,
+    "clock": "12:43"
+   },
+   "asym": {
+    "video": "static/videos/full/asym.mp4",
+    "highlight": true,
+    "win": false,
+    "label": "Defeat",
+    "game_time": 4765,
+    "clock": "79:25"
+   },
+   "ffa": {
+    "video": "static/videos/full/ffa.mp4",
+    "highlight": true,
+    "win": false,
+    "label": "2nd place",
+    "game_time": 2184,
+    "clock": "36:24"
+   }
+  }
+ },
+ {
+  "alias": "gpt-terra",
+  "name": "GPT-5.6-Terra",
+  "slug": "gpt-terra",
+  "games": {
+   "duel": {
+    "video": "static/videos/full/gpt-terra/duel.mp4",
+    "highlight": true,
+    "win": true,
+    "label": "Victory",
+    "game_time": 890,
+    "clock": "14:50"
+   },
+   "sym": {
+    "video": "static/videos/full/gpt-terra/sym.mp4",
+    "highlight": true,
+    "win": true,
+    "label": "Victory",
+    "game_time": 2476,
+    "clock": "41:16"
+   },
+   "asym": {
+    "video": "static/videos/full/gpt-terra/asym.mp4",
+    "highlight": true,
+    "win": true,
+    "label": "Victory",
+    "game_time": 4022,
+    "clock": "67:02"
+   },
+   "ffa": {
+    "video": "static/videos/full/gpt-terra/ffa.mp4",
+    "highlight": true,
+    "win": true,
+    "label": "Victory",
+    "game_time": 2739,
+    "clock": "45:39"
+   }
+  }
+ },
+ {
+  "alias": "glm",
+  "name": "GLM-5.3-Flash",
+  "slug": "glm",
+  "games": {
+   "duel": {
+    "video": "static/videos/full/glm/duel.mp4",
+    "highlight": true,
+    "win": true,
+    "label": "Victory",
+    "game_time": 1123,
+    "clock": "18:43"
+   },
+   "sym": {
+    "video": "static/videos/full/glm/sym.mp4",
+    "highlight": true,
+    "win": true,
+    "label": "Victory",
+    "game_time": 645,
+    "clock": "10:45"
+   },
+   "asym": {
+    "video": "static/videos/full/glm/asym.mp4",
+    "highlight": true,
+    "win": false,
+    "label": "Defeat",
+    "game_time": 2449,
+    "clock": "40:49"
+   },
+   "ffa": {
+    "video": "static/videos/full/glm/ffa.mp4",
+    "highlight": true,
+    "win": false,
+    "label": "2nd place",
+    "game_time": 3472,
+    "clock": "57:52"
+   }
+  }
+ },
+ {
+  "alias": "grok4.6",
+  "name": "Grok-4.6",
+  "slug": "grok",
+  "games": {
+   "duel": {
+    "video": "static/videos/full/grok/duel.mp4",
+    "highlight": true,
+    "win": true,
+    "label": "Victory",
+    "game_time": 2808,
+    "clock": "46:48"
+   },
+   "sym": {
+    "video": "static/videos/full/grok/sym.mp4",
+    "highlight": true,
+    "win": true,
+    "label": "Victory",
+    "game_time": 1444,
+    "clock": "24:04"
+   },
+   "asym": {
+    "video": "static/videos/full/grok/asym.mp4",
+    "highlight": true,
+    "win": false,
+    "label": "Defeat",
+    "game_time": 3769,
+    "clock": "62:49"
+   },
+   "ffa": {
+    "video": "static/videos/full/grok/ffa.mp4",
+    "highlight": true,
+    "win": false,
+    "label": "2nd place",
+    "game_time": 4113,
+    "clock": "68:33"
+   }
+  }
+ }
+]

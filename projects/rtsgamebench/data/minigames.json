@@ -1,0 +1,57 @@
+[
+ {
+  "id": "tcp",
+  "abbr": "TCP",
+  "name": "Time-Constrained Production",
+  "demand": "Resource Management",
+  "task": "Meet production and economy targets",
+  "desc": "The agent must meet economy and production targets within a time limit. Production dependencies force sequential build decisions, testing how it balances economic growth against unit production.",
+  "actions": "Build + Prod. + Action",
+  "fow": true,
+  "interval": "1 min"
+ },
+ {
+  "id": "mfd",
+  "abbr": "MFD",
+  "name": "Multi-Front Defense",
+  "demand": "Spatial & Temporal Reasoning",
+  "task": "Defend multiple objectives from staggered attacks",
+  "desc": "With fixed forces and no production, the agent defends multiple buildings against attacks arriving from different directions at staggered times, placing emphasis on maneuvering forces across fronts as threats emerge.",
+  "actions": "Action",
+  "fow": false,
+  "interval": "3 s"
+ },
+ {
+  "id": "fba",
+  "abbr": "FBA",
+  "name": "Fortified Base Assault",
+  "demand": "Opponent Modeling",
+  "task": "Analyze and destroy a fortified enemy base",
+  "desc": "The agent must destroy a key structure inside a fortified enemy base whose defenses are revealed only via scouting, inferring the enemy's defensive setup and adapting forces and approach accordingly.",
+  "actions": "Build + Prod. + Action",
+  "fow": true,
+  "interval": "1 min"
+ },
+ {
+  "id": "ats",
+  "abbr": "ATS",
+  "name": "Allied Team Skirmish",
+  "demand": "Collaboration",
+  "task": "Form a team with allied forces and fight cooperatively",
+  "desc": "With building construction disabled, the agent fights alongside a built-in AI ally in a 2v2 battle. Its team wins if the combined score of damage dealt and forces preserved exceeds the opposing team's.",
+  "actions": "Prod. + Action",
+  "fow": false,
+  "interval": "3 s"
+ },
+ {
+  "id": "awd",
+  "abbr": "AWD",
+  "name": "Anticipatory Wave Defense",
+  "demand": "Adversarial Planning",
+  "task": "Survive enemy waves whose composition is known in advance",
+  "desc": "The agent must protect its commander from successive waves whose unit compositions are announced in advance, emphasizing anticipatory counter-planning for future attacks.",
+  "actions": "Build + Prod. + Action",
+  "fow": false,
+  "interval": "3 s"
+ }
+]

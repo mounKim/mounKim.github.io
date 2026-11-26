@@ -1,0 +1,390 @@
+[
+ {
+  "id": "153608_s1",
+  "title": "Stop the Titan, Save an Outpost",
+  "query": "Make a scenario where a powerful enemy unit is advancing toward the player's base. I want to assess whether the agent can decide when and where to concentrate enough firepower to stop it without leaving other areas exposed.",
+  "situation": "A powerful enemy unit is advancing toward the player's base.",
+  "assess": "Whether the agent can decide when and where to concentrate enough firepower to stop it without leaving other areas exposed.",
+  "objective": "Defend your western command base and peripheral outposts on Vittra against an enemy assault force spearheaded by a hostile Tier-3 super-heavy assault mech (Titan) advancing along the southern flats, while fast raider waves probe your northern outpost. Concentrate your high-damage Sharpshooters, Welders, and Centurions along the southern approach to destroy the Titan before it breaches the inner base perimeter, while using your Rocketeers and Blitz tanks to shield the northern outpost from raider strikes. Victory is achieved when the Titan is destroyed with at least one peripheral outpost still intact. Defeat occurs if your Commander falls, both peripheral outposts are leveled, the Titan breaches the base perimeter, or 300 seconds elapse.",
+  "map": "Vittra 3.0.1",
+  "format": "1v1",
+  "time_limit": 300,
+  "fog_of_war": true,
+  "rules": [
+   {
+    "name": "colossus_assault",
+    "summary": "Controls the lumbering advance of an enemy Tier-3 Titan (or designated assault unit) along a designated sequence of waypoints towards the player's base, engaging hostile targets along the path and setting scenario flags upon arrival or destruction."
+   },
+   {
+    "name": "flank_harassment_waves",
+    "summary": "Dispatches timed waves of fast raiders (such as Blitz tanks and Sprinter bots) toward a designated flanking corridor or outpost. Pressures secondary avenues and penalizes players who overcommit all mobile forces away from flank defenses."
+   },
+   {
+    "name": "colossus_hunter",
+    "summary": "Objective device that monitors the life status of the enemy Titan boss, tracks the destruction of player outposts, and detects if the Titan penetrates the player's inner base perimeter. Emits scenario_flag_titan_destroyed, scenario_flag_outposts_surviving, and scenario_flag_base_breached for scenario end condition evaluation."
+   }
+  ],
+  "win_if": "Destroy the Titan while at least one outpost still stands",
+  "lose_if": "Commander destroyed, both outposts lost, the Titan breaches the base, or 5:00 runs out",
+  "has_video": true,
+  "result": {
+   "win": false,
+   "game_time": 117,
+   "reason": "Defeat condition triggered at 1:57"
+  }
+ },
+ {
+  "id": "153608_s2",
+  "title": "Economic Raid Quota",
+  "query": "Make a scenario where the player must raid enemy resource gatherers using a limited starting force. I want to assess whether the agent can decide how aggressively to pursue economic damage while preserving enough units to keep the raid effective.",
+  "situation": "The player must raid enemy resource gatherers using a limited starting force.",
+  "assess": "Whether the agent can decide how aggressively to pursue economic damage while preserving enough units to keep the raid effective.",
+  "objective": "Command an isolated strike force of 6 Blitz light tanks, 4 Rocketeer bots, and 2 Rover scout cars against enemy perimeter outposts. Destroy at least 8 enemy economic targets (Metal Extractors, Solar Collectors, or Construction Bots) within 210 seconds while keeping at least 3 of your raiding units operational. An enemy mobile reaction patrol consisting of 4 Centurions and 2 Blitz tanks cycles between perimeter waypoints. Strike exposed outposts swiftly and relocate across the central lowlands to avoid excessive combat attrition.",
+  "map": "The Desert Triad Remake v1.0",
+  "format": "1v1",
+  "time_limit": 210,
+  "fog_of_war": true,
+  "rules": [
+   {
+    "name": "raid_quota_tracker",
+    "summary": "Objective device that tracks cumulative destruction of designated enemy economic targets towards a quota and continuously updates surviving friendly raider unit count."
+   },
+   {
+    "name": "roaming_reaction_patrol",
+    "summary": "Controls a designated enemy mobile reaction force that cycles along perimeter waypoints using fight orders. When the patrol takes damage or a monitored outpost comes under assault, the force temporarily breaks patrol to intercept the raiders, returning to its perimeter route once threats are eliminated or when attackers flee past the leash radius."
+   }
+  ],
+  "win_if": "Destroy 8 economic targets with at least 3 raiders still alive",
+  "lose_if": "Only 2 or fewer units left, or 3:30 runs out",
+  "has_video": true,
+  "result": {
+   "win": false,
+   "game_time": 22,
+   "reason": "Defeat condition triggered at 0:22"
+  }
+ },
+ {
+  "id": "153608_s3",
+  "title": "Hold the Bastion",
+  "query": "Make a scenario where defensive structures must be placed along elevated terrain overlooking multiple enemy approaches. I want to assess whether the agent can decide how to distribute limited defensive coverage across routes that cannot all be protected equally.",
+  "situation": "Defensive structures must be placed along elevated terrain overlooking multiple enemy approaches.",
+  "assess": "Whether the agent can decide how to distribute limited defensive coverage across routes that cannot all be protected equally.",
+  "objective": "Defend the elevated central bastion atop Hotstepper 5 against five converging hostile assault waves moving along radiating lowland corridors. Your Armada Commander must survive the full 180-second siege. Command your Construction Bots to construct static high-ground emplacements (Sentries and Gauntlets) along critical cliff edges overlooking choke points, and maneuver your Centurion bots to intercept flanking attacks. Factory construction is disabled; victory requires reading terrain choke-points, managing scarce construction power, and holding the bastion core until time expires.",
+  "map": "Hotstepper 5 1.2.1",
+  "format": "1v1",
+  "time_limit": 195,
+  "fog_of_war": true,
+  "rules": [
+   {
+    "name": "plateau_wave_assault",
+    "summary": "Coordinates timed, multi-directional enemy attack waves along low-ground approaches toward a central bastion. Spawns configured unit compositions at named or coordinate-based spawn zones and issues attack-move orders directly into the bastion objective while locking commands against engine AI interference."
+   },
+   {
+    "name": "restrict_production",
+    "summary": "Built-in rule: blocks the player from producing or building the listed unit types, so the scenario is played with the forces given."
+   },
+   {
+    "name": "wave_survival_tracker",
+    "summary": "Objective device that monitors whether the player's core Armada Commander survives until a designated target timestamp. If the Commander survives through the target time, it sets a success scenario flag (by default scenario_flag_defense_held = 1); if the Commander is destroyed beforehand, it sets a failure scenario flag."
+   }
+  ],
+  "win_if": "Hold the plateau bastion for 3:00 with the Commander alive",
+  "lose_if": "Commander destroyed, or 3:15 runs out",
+  "has_video": true,
+  "result": {
+   "win": false,
+   "game_time": 132,
+   "reason": "Defeat condition triggered at 2:12"
+  }
+ },
+ {
+  "id": "153608_s4",
+  "title": "Silent Sabotage",
+  "query": "Make a scenario where a small stealth team must infiltrate enemy territory and strike a critical power structure. I want to assess whether the agent can choose routes and movement timings that avoid both fixed detection coverage and moving patrols.",
+  "situation": "A small stealth team must infiltrate enemy territory and strike a critical power structure.",
+  "assess": "Whether the agent can choose routes and movement timings that avoid both fixed detection coverage and moving patrols.",
+  "objective": "Infiltrate deep behind enemy lines with your covert strike team of Sharpshooters and Gremlins to assassinate an Advanced Fusion Reactor. Enemy detection outposts with Beholders and Sentries, along with cyclic Centurion patrols, monitor the river crossings and chokepoints. Avoid detection perimeters to prevent security alarms. On Medium difficulty, standard detection perimeters (360 elmo stationary sensors, 220 elmo mobile units) leave narrow blind-spot corridors along the western riverbank. A single detected intrusion raises the alarm and ends the mission.",
+  "map": "BarR 1.1",
+  "format": "1v1",
+  "time_limit": 300,
+  "fog_of_war": true,
+  "rules": [
+   {
+    "name": "stealth_detection_manager",
+    "summary": "Objective device that monitors proximity and detection between player infiltration units and enemy defensive sensors/patrols. If player units breach detection perimeters, an alarm count increments; reaching the alarm threshold sets scenario_flag_alarm_raised to 1. If the target enemy Advanced Fusion Reactor is destroyed before the alarm is raised, sets scenario_flag_covert_sabotage_complete to 1."
+   },
+   {
+    "name": "cyclic_waypoint_patrol",
+    "summary": "Controls assigned enemy patrol groups, repeatedly moving them along predefined waypoint chains across designated choke points or river crossings and holding at each waypoint for a configurable dwell period before advancing to the next, creating predictable timing windows for player stealth and infiltration."
+   }
+  ],
+  "win_if": "Destroy the Advanced Fusion Reactor without being detected",
+  "lose_if": "Detected once (alarm raised), all units lost, or 5:00 runs out",
+  "has_video": true,
+  "result": {
+   "win": false,
+   "game_time": 300,
+   "reason": "Time limit reached before the objective was met"
+  }
+ },
+ {
+  "id": "202153_s1",
+  "title": "Converge on the Uplinks",
+  "query": "Make a scenario where several small player squads begin scattered across the battlefield and need to combine their strength. I want to assess whether the agent can decide which groups should move toward each other, where they should meet, and when it is worth acting before the entire force has assembled.",
+  "situation": "Several small player squads begin scattered across the battlefield and need to combine their strength.",
+  "assess": "Whether the agent can decide which groups should move toward each other, where they should meet, and when it is worth acting before the entire force has assembled.",
+  "objective": "Orchestrate multi-pronged maneuvers with three isolated Armada detachments across Tetrad_V2 to demolish two fortified enemy Command Uplinks (Advanced Radar Towers) before the 300-second orbital strike countdown completes. Your forces start divided: high-speed Raiders (Blitz and Sprinter) in the northwest, a durable Assault Core (Commander, Centurions, Welders, and Pawns) in the southwest, and long-range Fire Support (Shellshockers, Hounds, Whistlers, and Rocketeers) in the southeast. Hostile reaction forces aggressively patrol the central lowlands and timed harassment waves descend from the northeast. Converge through safe corridors, coordinate strikes against Uplink Alpha and Uplink Beta, and keep your Commander alive to secure victory.",
+  "map": "Tetrad V2",
+  "format": "1v1",
+  "time_limit": 300,
+  "fog_of_war": true,
+  "rules": [
+   {
+    "name": "uplink_demolition_tracker",
+    "summary": "Objective device that tracks the alive status of designated enemy Command Uplinks (Advanced Radar Towers) at configured redoubt positions and monitors the player's active combat strength. Emits scenario flags tracking total uplinks cleared (0, 1, 2), overall uplinks destruction, and whether player combat units have been completely eliminated."
+   },
+   {
+    "name": "roaming_reaction_patrol",
+    "summary": "Controls a designated enemy mobile reaction force that cycles along perimeter waypoints using fight orders. When the patrol takes damage or a monitored outpost comes under assault, the force temporarily breaks patrol to intercept the raiders, returning to its perimeter route once threats are eliminated or when attackers flee past the leash radius."
+   },
+   {
+    "name": "flank_harassment_waves",
+    "summary": "Dispatches timed waves of fast raiders (such as Blitz tanks and Sprinter bots) toward a designated flanking corridor or outpost. Pressures secondary avenues and penalizes players who overcommit all mobile forces away from flank defenses."
+   }
+  ],
+  "win_if": "Destroy both enemy Command Uplinks",
+  "lose_if": "Commander destroyed, all units lost, or 5:00 runs out",
+  "has_video": true,
+  "result": {
+   "win": true,
+   "game_time": 261,
+   "reason": "Victory conditions met at 4:21"
+  }
+ },
+ {
+  "id": "202153_s2",
+  "title": "Shield the Power Grid",
+  "query": "Make a scenario where enemy aircraft are preparing to strike a critical power network. I want to assess whether the agent can decide how to position and commit air defenses as threats approach from uncertain directions.",
+  "situation": "Enemy aircraft are preparing to strike a critical power network.",
+  "assess": "Whether the agent can decide how to position and commit air defenses as threats approach from uncertain directions.",
+  "objective": "Command an emergency defense detachment on the central plateau of Hotstepper to safeguard a tri-node clean energy grid (Substations Alpha, Beta, and Gamma) against enemy bombing wings and gunship raids. Maintain at least two of the three Fusion Reactor substations operational and keep your Commander alive through 180 seconds of aerial assaults under fog of war. Reposition mobile Whistler missile trucks and Shredder flak trucks to intercept incoming air wings while using Construction Bots to repair and fortify defensive perimeters.",
+  "map": "Hotstepper 5 1.2.1",
+  "format": "1v1",
+  "time_limit": 195,
+  "fog_of_war": true,
+  "rules": [
+   {
+    "name": "restrict_production",
+    "summary": "Built-in rule: blocks the player from producing or building the listed unit types, so the scenario is played with the forces given."
+   },
+   {
+    "name": "power_network_defense_tracker",
+    "summary": "Monitors the integrity of critical power substations across the map for an objective-based defense scenario. Tracks core fusion reactors at designated node zones, updating surviving node counts and signaling victory via scenario_flag_power_network_secured when the target duration is survived or all waves are defeated with at least the minimum required nodes intact, or signaling defeat via scenario_flag_power_network_lost if too many substations fall."
+   },
+   {
+    "name": "multi_vector_airstrikes",
+    "summary": "Coordinates timed, multi-directional enemy air wings approaching from perimeter ingress points. Dispatches tactical combinations of bombers, gunships, and escort fighters toward designated target centroid coordinates (e.g. substations) with locked FIGHT orders that prevent engine AI override."
+   }
+  ],
+  "win_if": "Keep 2 of 3 substations and the Commander alive for 3:00",
+  "lose_if": "The grid falls, Commander destroyed, or 3:15 runs out",
+  "has_video": true,
+  "result": {
+   "win": false,
+   "game_time": 178,
+   "reason": "Defeat condition triggered at 2:58"
+  }
+ },
+ {
+  "id": "202153_s3",
+  "title": "Strike the Inner Sanctum",
+  "query": "Make a scenario where the player must penetrate a fortified enemy position and reach a high-value leader inside. I want to assess whether the agent can decide where to create an opening and how to spend combat strength while moving through layers of defensive resistance.",
+  "situation": "The player must penetrate a fortified enemy position and reach a high-value leader inside.",
+  "assess": "Whether the agent can decide where to create an opening and how to spend combat strength while moving through layers of defensive resistance.",
+  "objective": "Infiltrate the enemy highland redoubt from the western staging area and eliminate the hostile Armada Commander in the inner sanctum. Scout the northern escarpment gap and the fortified southern cliff pass. Use your Shellshocker artillery and Bull breakthrough tanks to crack defensive lines while keeping friendly casualties to a minimum. Victory is achieved when the enemy Commander is destroyed within 300 seconds without exceeding your casualty allowance. Defeat occurs if your Commander falls, your force exceeds 14 losses, or time expires.",
+  "map": "Greenest Fields 1.3.1",
+  "format": "1v1",
+  "time_limit": 300,
+  "fog_of_war": true,
+  "rules": [
+   {
+    "name": "sanctum_assault_objective",
+    "summary": "Monitors the assassination objective against an enemy leader (Armada Commander) stationed in an inner sanctum while tracking friendly combat casualties. It sets scenario_flag_leader_eliminated upon leader destruction and sets scenario_flag_loss_budget_exceeded if friendly unit losses surpass the designated casualty threshold, while continuously updating casualty counts and leader status flags."
+   },
+   {
+    "name": "roaming_reaction_patrol",
+    "summary": "Controls a designated enemy mobile reaction force that cycles along perimeter waypoints using fight orders. When the patrol takes damage or a monitored outpost comes under assault, the force temporarily breaks patrol to intercept the raiders, returning to its perimeter route once threats are eliminated or when attackers flee past the leash radius."
+   },
+   {
+    "name": "cyclic_waypoint_patrol",
+    "summary": "Controls assigned enemy patrol groups, repeatedly moving them along predefined waypoint chains across designated choke points or river crossings and holding at each waypoint for a configurable dwell period before advancing to the next, creating predictable timing windows for player stealth and infiltration."
+   }
+  ],
+  "win_if": "Destroy the enemy Commander losing at most 14 units",
+  "lose_if": "Commander destroyed, more than 14 losses, or 5:00 runs out",
+  "has_video": true,
+  "result": {
+   "win": true,
+   "game_time": 221,
+   "reason": "Victory conditions met at 3:41"
+  }
+ },
+ {
+  "id": "202153_s4",
+  "title": "Extract the Wounded Commander",
+  "query": "Make a scenario where a wounded friendly leader must be escorted away from enemy pursuers to safety. I want to assess whether the agent can choose a route and decide when escorts should delay the pursuers instead of remaining close to the vulnerable leader.",
+  "situation": "A wounded friendly leader must be escorted away from enemy pursuers to safety.",
+  "assess": "Whether the agent can choose a route and decide when escorts should delay the pursuers instead of remaining close to the vulnerable leader.",
+  "objective": "Escort your wounded Armada Commander across the dangerous expanse of Ditched_V1 from the western staging area to the extraction beacon in the far east. The Commander suffers from severe system damage, reducing hitpoints to 35% and movement speed by 20%. Fast enemy columns of Blitz raiders, Rover scouts, and Centurion bots will aggressively pursue along the northern and southern corridors. Peeling off your escort units—Centurions, Stouts, and Janus ambushers—to fortify defiles and natural choke points is essential to protect the retreating Commander. Victory is achieved when the Commander enters the extraction zone alive. Defeat occurs immediately if the Commander is destroyed or if the 210-second evacuation window expires.",
+  "map": "Ditched V1",
+  "format": "1v1",
+  "time_limit": 210,
+  "fog_of_war": true,
+  "rules": [
+   {
+    "name": "escort_extraction_tracker",
+    "summary": "Monitors the survival and progress of the player's leader unit towards an extraction zone. When the leader enters the extraction radius while alive, it sets scenario_flag_leader_extracted = 1 to trigger scenario victory; if the leader is destroyed before reaching extraction, it sets scenario_flag_leader_destroyed = 1 to signal instant defeat."
+   },
+   {
+    "name": "wounded_leader_modifier",
+    "summary": "Initializes the player's Commander in a critical wounded state at game start by clamping its starting hitpoints to a fraction of maximum health (default 35%) and applying a persistent movement speed penalty multiplier (default 0.80). Use this mechanic for escort, evacuation, or survival scenarios where an impaired leader must be actively guarded against fast raiders."
+   },
+   {
+    "name": "convoy_wave_spawner",
+    "summary": "Periodically deploys enemy reinforcement columns at scheduled delays from configured spawn locations and immediately orders them to advance via CMD.FIGHT toward a target battle zone. Protects convoy units from AI command overrides using AllowCommand and periodically re-issues march orders if units clear obstacles and go idle."
+   }
+  ],
+  "win_if": "Bring the wounded Commander into the extraction zone",
+  "lose_if": "Commander destroyed, or 3:30 runs out",
+  "has_video": true,
+  "result": {
+   "win": false,
+   "game_time": 34,
+   "reason": "Defeat condition triggered at 0:34"
+  }
+ },
+ {
+  "id": "202153_s5",
+  "title": "Catch the Fleeing Leader",
+  "query": "Make a scenario where an enemy leader moves away from regions where the player becomes too active. I want to assess whether the agent can decide how to gather enough information to locate the leader without causing its own scouting activity to continually push the target elsewhere.",
+  "situation": "An enemy leader moves away from regions where the player becomes too active.",
+  "assess": "Whether the agent can decide how to gather enough information to locate the leader without causing its own scouting activity to continually push the target elsewhere.",
+  "objective": "Infiltrate enemy territory to track down and eliminate the hostile Armada Commander concealed in a perimeter redoubt before it can evacuate. Regional disturbances and uncloaked weapon fire alarm the enemy leader. If local activity exceeds the panic threshold, the leader will relocate with an escort to a secondary sanctuary. Sneak past Beholder sensors and cyclic Centurion patrols using cloaked Ghost reconnaissance bots and Smuggler radar jammers. Eliminate the enemy Commander before it completes 3 emergency relocations and escapes off-map, or before the 360-second mission clock runs out.",
+  "map": "Hotstepper 5 1.2.1",
+  "format": "1v1",
+  "time_limit": 360,
+  "fog_of_war": true,
+  "rules": [
+   {
+    "name": "evasive_leader_relocation",
+    "summary": "Tracks player presence, weapon fire, and noise activity across designated sanctuary sectors. Every 10 seconds, evaluates accumulated player activity (uncloaked unit presence count × 2 + weapon discharges) in the leader's active sanctuary within a 20-second sliding window. When panic threshold is breached, commands the leader and surrounding escorts to evacuate to the sanctuary sector with the lowest historical player activity, setting scenario_flag_leader_relocating to 1. Sets scenario_flag_leader_eliminated to 1 upon leader death, and scenario_flag_leader_escaped to 1 when maximum relocations have been safely executed."
+   },
+   {
+    "name": "cyclic_waypoint_patrol",
+    "summary": "Controls assigned enemy patrol groups, repeatedly moving them along predefined waypoint chains across designated choke points or river crossings and holding at each waypoint for a configurable dwell period before advancing to the next, creating predictable timing windows for player stealth and infiltration."
+   }
+  ],
+  "win_if": "Destroy the enemy Commander before it escapes",
+  "lose_if": "It escapes after 3 relocations, Commander destroyed, or 6:00 runs out",
+  "has_video": true,
+  "result": {
+   "win": false,
+   "game_time": 360,
+   "reason": "Time limit reached before the objective was met"
+  }
+ },
+ {
+  "id": "204642_s1",
+  "title": "Keep the Bridge Open",
+  "query": "Make a scenario where a bridge must be secured so friendly forces can move through a contested area. I want to assess whether the agent can decide how much attention to commit to controlling the chokepoint while other threats try to draw forces away.",
+  "situation": "A bridge must be secured so friendly forces can move through a contested area.",
+  "assess": "Whether the agent can decide how much attention to commit to controlling the chokepoint while other threats try to draw forces away.",
+  "objective": "Defend the vital crossing on Ditched to ensure safe passage for an autonomous allied logistics convoy. The allied detachment dispatches transport waves of Beavers from the western depot across the central bridge towards the eastern extraction zone. Command your Commander, Centurion bots, Stout assault tanks, and Sentry turrets to hold the bridge chokepoint against hostile frontal assault columns, while deploying mobile Blitz tanks to intercept fast raiders harassing your Northern Outpost and southern corridors. Achieve victory by escorting at least 7 allied transport vehicles into the extraction sanctuary before the 270-second operation timer expires. Defeat triggers if 4 convoy transports are lost or if your Commander falls.",
+  "map": "Ditched V1",
+  "format": "2v1",
+  "time_limit": 270,
+  "fog_of_war": true,
+  "rules": [
+   {
+    "name": "convoy_transit_manager",
+    "summary": "Objective device: spawns and manages scheduled allied convoy waves moving from a staging zone through an intermediate waypoint zone toward an extraction zone. Employs CMD.MOVE (preventing stalls on unarmed units like Beaver) and AllowCommand filtering to protect convoy route adherence from AI overrides. Sets scenario_flag_convoy_quota_met to 1 upon reaching required transits and scenario_flag_convoy_failed to 1 if casualties exceed max allowed losses."
+   },
+   {
+    "name": "plateau_wave_assault",
+    "summary": "Coordinates timed, multi-directional enemy attack waves along low-ground approaches toward a central bastion. Spawns configured unit compositions at named or coordinate-based spawn zones and issues attack-move orders directly into the bastion objective while locking commands against engine AI interference."
+   },
+   {
+    "name": "flank_harassment_waves",
+    "summary": "Dispatches timed waves of fast raiders (such as Blitz tanks and Sprinter bots) toward a designated flanking corridor or outpost. Pressures secondary avenues and penalizes players who overcommit all mobile forces away from flank defenses."
+   }
+  ],
+  "win_if": "Get 7 allied transports into the extraction zone",
+  "lose_if": "4 transports lost, Commander destroyed, or 4:30 runs out",
+  "has_video": true,
+  "result": {
+   "win": false,
+   "game_time": 146,
+   "reason": "Defeat condition triggered at 2:26"
+  }
+ },
+ {
+  "id": "204642_s2",
+  "title": "Dismantle the Defense Network",
+  "query": "Make a scenario where long-range player units must dismantle a network of enemy fixed defenses. I want to assess whether the agent can decide where to position and reposition the attackers so they can exploit their range without exposing themselves to counter-fire.",
+  "situation": "Long-range player units must dismantle a network of enemy fixed defenses.",
+  "assess": "Whether the agent can decide where to position and reposition the attackers so they can exploit their range without exposing themselves to counter-fire.",
+  "objective": "Command an elite long-range siege detachment to neutralize a heavily fortified defensive network on Hotstepper. You must destroy all four primary defense nodes: the western Gauntlet plasma battery, the central Pulsar tachyon accelerator, the central Gauntlet battery, and the eastern Overwatch heavy laser turret within 300 seconds. Your force consists of Mauser mobile artillery, Sharpshooter sniper bots, Centurion brawlers, and a Prophet mobile radar. Use the Prophet's radar coverage to spot targets from outside counter-battery range and exploit terrain masking along the western ridge or eastern pass. On Medium difficulty, you must sustain no more than 2 friendly casualties. Exceeding 2 casualties, losing all Mausers, or timing out causes immediate defeat. Be prepared for the eastern mobile reaction patrol (Centurions and Blitzes) to intercept threats within an 1100-elmo leash.",
+  "map": "Hotstepper 5 1.2.1",
+  "format": "1v1",
+  "time_limit": 300,
+  "fog_of_war": false,
+  "rules": [
+   {
+    "name": "fortress_siege_tracker",
+    "summary": "Objective device that monitors the survival of designated high-threat enemy defense nodes (Gauntlets, Pulsars, Overwatch turrets) and tracks player combat casualties. Sets scenario_flag_network_dismantled when all nodes are neutralized, or scenario_flag_loss_budget_exceeded if player casualties exceed the allowed budget."
+   },
+   {
+    "name": "roaming_reaction_patrol",
+    "summary": "Controls a designated enemy mobile reaction force that cycles along perimeter waypoints using fight orders. When the patrol takes damage or a monitored outpost comes under assault, the force temporarily breaks patrol to intercept the raiders, returning to its perimeter route once threats are eliminated or when attackers flee past the leash radius."
+   }
+  ],
+  "win_if": "Destroy all four defense nodes with at most 2 losses",
+  "lose_if": "More than 2 losses, all Mausers lost, or 5:00 runs out",
+  "has_video": true,
+  "result": {
+   "win": false,
+   "game_time": 30,
+   "reason": "Defeat condition triggered at 0:30"
+  }
+ },
+ {
+  "id": "204642_s3",
+  "title": "Slip Past the Patrols",
+  "query": "Make a scenario where a small stealth force must cross an area patrolled by enemy units without being detected. I want to assess whether the agent can observe patrol movement and decide when to move, hide, or change routes.",
+  "situation": "A small stealth force must cross an area patrolled by enemy units without being detected.",
+  "assess": "Whether the agent can observe patrol movement and decide when to move, hide, or change routes.",
+  "objective": "Lead an Armada infiltration detachment featuring an Armada Commander, a Ghost reconnaissance operative, and two Gremlin combat escorts across the western desert basin. Time movements through northern and southern lowland corridors to slip past cycling Centurion patrols, avoid sweeping central Blitz interceptors, and bypass stationary Beholder sensory posts to reach the eastern extraction zone. On medium difficulty, one alarm breach is tolerated; a second breach triggers immediate base alert and mission defeat.",
+  "map": "The Desert Triad Remake v1.0",
+  "format": "1v1",
+  "time_limit": 210,
+  "fog_of_war": true,
+  "rules": [
+   {
+    "name": "stealth_infiltration_tracker",
+    "summary": "Monitors player infiltration units against hostile detection perimeters (differentiating mobile patrols and stationary sensors) and triggers alarm escalations when uncloaked units are spotted. Evaluates extraction success when a designated key operative (e.g. Ghost) reaches a target extraction zone undetected, or raises failure flags if operative is lost or alarm thresholds are exceeded."
+   },
+   {
+    "name": "cyclic_waypoint_patrol",
+    "summary": "Controls assigned enemy patrol groups, repeatedly moving them along predefined waypoint chains across designated choke points or river crossings and holding at each waypoint for a configurable dwell period before advancing to the next, creating predictable timing windows for player stealth and infiltration."
+   }
+  ],
+  "win_if": "Reach the extraction zone without raising the alarm",
+  "lose_if": "The Ghost operative is destroyed, the alarm is raised, or 3:30 runs out",
+  "has_video": true,
+  "result": {
+   "win": false,
+   "game_time": 45,
+   "reason": "Defeat condition triggered at 0:45"
+  }
+ }
+]
