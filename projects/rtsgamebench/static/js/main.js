@@ -16,10 +16,14 @@ function renderSite(site) {
   document.querySelectorAll("[data-bind]").forEach((el) => { const v = site[el.dataset.bind]; if (v != null) el.textContent = v; });
 
   const logo = site.institution_logo ? `<img class="inst-logo" src="${esc(site.institution_logo)}" alt="">` : "";
-  $("#authors").innerHTML = `<div class="team">${esc(site.team)}</div><div class="affils">${logo}${esc(site.institution)}</div>`;
+  const names = site.authors.map((a) => {
+    const n = a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.name)}</a>` : esc(a.name);
+    return `<span class="a">${n}${a.mark ? `<sup>${esc(a.mark)}</sup>` : ""}</span>`;
+  }).join(" ");
+  $("#authors").innerHTML = `<div class="names">${names}</div><div class="affils">${logo}${esc(site.institution)}</div><div class="author-note">${esc(site.author_note)}</div>`;
 
   const links = site.links;
-  const defs = [["paper", "Paper", "pill-accent"], ["arxiv", "arXiv", ""], ["code", "Code", "pill-ghost"], ["leaderboard", "Leaderboard", ""]];
+  const defs = [["arxiv", "arXiv", "pill-accent"], ["code", "Code", "pill-ghost"], ["leaderboard", "Leaderboard", ""]];
   $("#link-buttons").innerHTML = defs.filter(([k]) => k in links).map(([k, label, cls]) => {
     const href = links[k];
     const ext = href && !href.startsWith("#") ? ' target="_blank" rel="noopener"' : "";
@@ -372,7 +376,7 @@ function renderGenerated(list) {
     }
     const mins = g.time_limit >= 60 ? `${Math.floor(g.time_limit / 60)}:${String(g.time_limit % 60).padStart(2, "0")}` : `${g.time_limit}s`;
     detail.innerHTML = `
-      ${g.result ? `<div class="gx-result ${g.result.win ? "win" : "loss"}">${resultBadge(g.result)}<span>${esc(g.result.reason)}</span><span class="res-model">RTSGameAgent · Gemini-3.7-Flash · medium</span></div>` : ""}
+      ${g.result ? `<div class="gx-result ${g.result.win ? "win" : "loss"}">${resultBadge(g.result)}<span>${esc(g.result.reason)}</span><span class="res-model">RTSGameAgent · Gemini-3.7-Flash · ${esc(g.tier)}</span></div>` : ""}
       <div class="gx-block gx-query"><h4>Query</h4><p>${esc(g.query)}</p>
         <div class="gx-meta"><span class="gx-chip">${esc(g.map)}</span><span class="gx-chip">${esc(g.format)}</span><span class="gx-chip">time limit ${mins}</span><span class="gx-chip">fog-of-war ${g.fog_of_war ? "on" : "off"}</span></div></div>
       <div class="gx-block gx-conds"><h4>End conditions</h4>

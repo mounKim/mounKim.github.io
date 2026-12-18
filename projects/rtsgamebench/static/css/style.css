@@ -493,6 +493,8 @@ table.lb { width: 100%; border-collapse: collapse; font-size: 14px; font-variant
 .gw-figure [hidden] { display: none !important; }
 
 /* team line in the hero */
-.hero-authors .team { font-size: 20px; font-weight: 700; letter-spacing: .2px; }
-.hero-authors .affils { display: inline-flex; align-items: center; gap: 10px; }
+.hero-authors .names { font-size: 18px; font-weight: 600; line-height: 1.7; }
+.hero-authors .names a:hover { text-decoration: underline; }
+.hero-authors .author-note { margin-top: 6px; font-size: 13px; font-weight: 400; color: #ffffffa0; white-space: pre-wrap; }
+.hero-authors .affils { display: flex; justify-content: center; align-items: center; gap: 10px; }
 .hero-authors .inst-logo { height: 32px; width: auto; }
